@@ -17,7 +17,6 @@ import {
   Email,
 } from "@mui/icons-material";
 
-import "./Footer.css";
 
 const Footer = () => {
   return (
