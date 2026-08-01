@@ -1,0 +1,210 @@
+/* Registration.css */
+
+/* Main Page */
+.registration-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Registration Card */
+.registration-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    margin-left: 300px;
+    margin-top: 30px;
+    height: 800px;
+}
+
+/* Heading */
+.registration-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2d3748;
+    font-size: 32px;
+}
+
+/* Form */
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Form Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Labels */
+.form-group label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Input and Select */
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+/* Input Focus */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* Placeholder */
+.form-group input::placeholder {
+    color: #9ca3af;
+}
+
+/* Error Message */
+.error-message {
+    margin: 0;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Success Message */
+.success-message {
+    margin-top: 20px;
+    padding: 12px;
+    text-align: center;
+    color: #166534;
+    background-color: #dcfce7;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Error Response Message */
+.message-error {
+    margin-top: 20px;
+    padding: 12px;
+    text-align: center;
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Register Button */
+.register-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.register-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+}
+
+/* Button Active */
+.register-button:active {
+    transform: translateY(0);
+}
+
+.registration-error {
+    margin: 0px 0 0;
+    padding: 10px;
+    /* height: 30px; */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f8d7da;
+    color: #dc3545;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.registration-success {
+    margin: 0px 0 0;
+    padding: 10px;
+    /* height: 30px; */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #d1e7dd;
+    color: #198754;
+    border: 1px solid #badbcc;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-error {
+    border: 1px solid #ee7a7a !important;
+    box-shadow: 0 0 10px rgba(255, 157, 157, 0.7);
+    outline: none;
+    transition: 0.3s ease;
+
+}
+
+.field-error {
+    color: #ff3b3b;
+    font-size: 13px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+
+.input-error::placeholder {
+    color: red;
+    opacity: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .registration-page {
+        padding: 20px 15px;
+    }
+
+    .registration-container {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .registration-container h1 {
+        font-size: 26px;
+    }
+}

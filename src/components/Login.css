@@ -1,0 +1,563 @@
+/* Main Login Page */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    ); */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Login Card */
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    height: 500px;
+}
+
+/* Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    margin: 0 0 10px;
+    color: #2d3748;
+    font-size: 32px;
+}
+
+.login-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 15px;
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 12px;
+    height: 40px;
+}
+
+/* Form Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Labels */
+.form-group label {
+    color: #374151;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Inputs */
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Input Focus */
+.form-group input:focus {
+    border-color: #667eea;
+    box-shadow:
+        0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+
+
+/* Forgot Password */
+.forgot-password {
+    text-align: right;
+    margin-top: -10px;
+}
+
+.forgot-password a {
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-button {
+    width: 100%;
+    padding: 10px;
+    height: 60px;
+    border: none;
+    border-radius: 14px;
+    background: #1e293b;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(49, 46, 56, 0.35);
+}
+
+
+
+/* Error Message */
+.login-error {
+    margin: 0;
+    padding: 10px;
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Success Message */
+.login-success {
+    margin: 0;
+    padding: 10px;
+    color: #166534;
+    background-color: #dcfce7;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Register Link */
+.register-link {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.register-link p {
+    margin-top: 10px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #1e293b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* .input-error {
+    border: 2px solid #ef4444 !important;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.35);
+}
+
+.input-error::placeholder {
+    color: #ef4444;
+    font-weight: 600;
+} */
+/* Red glow for invalid fields */
+.input-error {
+    border: 2px solid #dc3545 !important;
+    box-shadow: 0 0 8px rgba(220, 53, 69, 0.5);
+    outline: none;
+}
+
+/* Error message below Login button */
+.login-error {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 15px 0 0;
+    padding: 10px 15px;
+    background-color: #f8d7da;
+    color: #dc3545;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Success message below Login button */
+.login-success {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 15px 0 0;
+    padding: 10px 15px;
+    background-color: #d1e7dd;
+    color: #198754;
+    border: 1px solid #badbcc;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* =========================================
+   LOGIN MODAL PAGE
+========================================= */
+
+.login-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   LOGIN CONTAINER
+========================================= */
+
+.login-container {
+    width: 130%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .18);
+    margin-left: 400px;
+    margin-top: 50px;
+}
+
+
+/* Modal opening animation */
+
+@keyframes loginModalOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   LOGIN HEADER
+========================================= */
+
+.login-header {
+    margin: 0 0 8px 0;
+    text-align: center;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    color: #1e293b;
+}
+
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.login-form {
+    width: 100%;
+}
+
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* =========================================
+   FORM FIELD
+========================================= */
+
+.form-group>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.form-group input {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 14px;
+    color: #1e293b;
+
+    background: #f8fafc;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+
+/* Input focus */
+
+.form-group input:focus {
+    border-color: #6366f1;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   ERROR INPUT
+========================================= */
+
+.form-group input.input-error {
+    border-color: #ef4444;
+
+    background: #fff7f7;
+
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.10);
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.login-button {
+    width: 100%;
+    height: 46px;
+
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #1e293b;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* Hover */
+
+.login-button:hover {
+    background: #1e293b;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(26, 25, 31, 0.25);
+}
+
+
+/* Click */
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   CREATE ACCOUNT TEXT
+========================================= */
+
+.register-link {
+    margin: 2px 0 0 0;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   CREATE ACCOUNT BUTTON
+========================================= */
+
+.create-account-link {
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #4f46e5;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.create-account-link:hover {
+    color: #312e81;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.login-success {
+    margin: -5px 0 0 0;
+
+    padding: 10px;
+
+    border-radius: 7px;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #15803d;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.login-error {
+    margin: -5px 0 0 0;
+
+    padding: 10px;
+
+    border-radius: 7px;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #dc2626;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 10px;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+        border-radius: 14px;
+    }
+
+    .login-header {
+        font-size: 24px;
+    }
+
+}
+
+
+
+/* Responsive */
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-container {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+
+    .login-header h1 {
+        font-size: 27px;
+    }
+}

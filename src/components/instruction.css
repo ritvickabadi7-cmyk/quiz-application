@@ -1,0 +1,601 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #faf9ff;
+    color: #172554;
+}
+
+.instruction-page {
+    min-height: 100vh;
+    /* background: linear-gradient(135deg, #62728c, #0f172a); */
+    width: 97%;
+    margin-left: 20px;
+    margin-top: 10px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    /* border: 1px solid black; */
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+/* .navbar {
+    height: 74px;
+    padding: 0 32px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeafe;
+    box-shadow: 0 3px 15px rgba(50, 30, 100, 0.05);
+} */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.logo span span {
+    color: #5b2be0;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg,
+            #642cff,
+            #4b1ed6);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon svg {
+    font-size: 24px;
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #172554;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #5b2be0;
+}
+
+.nav-links svg {
+    font-size: 21px;
+}
+
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172554;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* border: 1px solid black; */
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 55px 30px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    background-color: #989fab;
+    /* border: 1px solid black; */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: white;
+}
+
+.header-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #f4f4f4;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-icon svg {
+    font-size: 38px;
+}
+
+.header-content h1 {
+    margin: 0 0 8px;
+    font-size: 38px;
+    color: white;
+}
+
+.header-content p {
+    margin: 0;
+    font-size: 16px;
+    color: #64748b;
+}
+
+
+/* =========================
+   HEADER ILLUSTRATION
+========================= */
+
+.header-illustration {
+    width: 350px;
+    height: 160px;
+    position: relative;
+}
+
+.clipboard {
+    position: absolute;
+    right: 45px;
+    top: 0;
+    width: 105px;
+    height: 125px;
+    background: #ffffff;
+    border: 8px solid #1e293b;
+    border-radius: 10px;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    padding-top: 25px;
+    box-shadow: 0 8px 20px rgba(70, 40, 150, 0.15);
+}
+
+.clipboard svg {
+    font-size: 65px;
+}
+
+.books {
+    position: absolute;
+    left: 15px;
+    bottom: 12px;
+    font-size: 55px;
+}
+
+.clock {
+    position: absolute;
+    left: 125px;
+    bottom: 5px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: white;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(50, 30, 100, 0.15);
+}
+
+.clock svg {
+    font-size: 50px;
+}
+
+.pencil {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    font-size: 45px;
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.instruction-card {
+    max-width: 1280px;
+    margin: 0 auto 50px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(50, 30, 100, 0.08);
+}
+
+.instruction-card>h2 {
+    margin: 0 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1e293b;
+    font-size: 23px;
+}
+
+.instruction-card>h2 svg {
+    font-size: 30px;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.instruction-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 45px;
+}
+
+.instruction-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.instruction-item {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeef5;
+}
+
+.item-icon {
+    min-width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #fdfdfd;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-icon svg {
+    font-size: 25px;
+}
+
+.instruction-item h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: #172554;
+}
+
+.instruction-item p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* =========================
+   TIPS SECTION
+========================= */
+
+.tips-section {
+    padding: 28px;
+    border: 1px solid #eaf2ff;
+    background: #ffffff;
+    border-radius: 14px;
+}
+
+.tips-section h2 {
+    margin: 0 0 25px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+}
+
+.tips-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-section li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.tips-section li svg {
+    color: #1e293b;
+    font-size: 20px;
+}
+
+
+/* =========================
+   ACADEMIC INTEGRITY
+========================= */
+
+.integrity-box {
+    margin-top: 30px;
+    padding: 22px;
+    border: 2px dashed #424d5f;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.integrity-box h3 {
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.integrity-box h3 svg {
+    font-size: 22px;
+}
+
+.integrity-box p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   BOTTOM SECTION
+========================= */
+
+.bottom-section {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.info-box {
+    height: 85px;
+    border: 1px solid #a6a8ac;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fdfcff;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-icon svg {
+    font-size: 25px;
+}
+
+.question-icon {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.info-box span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.info-box strong {
+    display: block;
+    color: #172554;
+    font-size: 17px;
+}
+
+
+/* =========================
+   START BUTTON
+========================= */
+
+.start-quiz-btn {
+    height: 62px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+    box-shadow: 0 8px 18px rgba(205, 192, 243, 0.25);
+}
+
+.start-quiz-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(78, 72, 93, 0.35);
+}
+
+.start-quiz-btn svg {
+    font-size: 25px;
+}
+
+.best-wishes {
+    margin: 10px 0 0;
+    text-align: right;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.unanswered-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cancel-submit-button,
+.confirm-submit-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cancel-submit-button {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.cancel-submit-button:hover {
+    background: #cbd5e1;
+}
+
+.confirm-submit-button {
+    background: #1e293b;
+    color: white;
+}
+
+.confirm-submit-button:hover {
+    transform: translateY(-2px);
+    background: #0f172a;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .page-header {
+        padding: 35px 20px;
+    }
+
+    .header-illustration {
+        display: none;
+    }
+
+    .instruction-card {
+        margin: 0 20px 30px;
+        padding: 25px;
+    }
+
+    .instruction-content {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-links a {
+        font-size: 0;
+    }
+
+    .nav-links a svg {
+        font-size: 22px;
+    }
+
+    .page-header {
+        padding: 30px 15px;
+    }
+
+    .header-content h1 {
+        font-size: 28px;
+    }
+
+    .header-content p {
+        font-size: 13px;
+    }
+
+    .instruction-card {
+        margin: 0 15px 25px;
+        padding: 20px;
+    }
+
+    .instruction-card>h2 {
+        font-size: 19px;
+    }
+
+    .tips-section {
+        padding: 20px;
+    }
+
+}
