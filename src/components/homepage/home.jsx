@@ -21,6 +21,7 @@ import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import SmsFailedIcon from '@mui/icons-material/SmsFailed';
+import Typography from "@mui/material/Typography";
 const Homepage = () => {
     const navigate = useNavigate();
     const [performance, setPerformance] = useState({
@@ -29,6 +30,30 @@ const Homepage = () => {
         quizzes_failed: 0,
         average_score: 0,
     });
+    const [student, setStudent] = useState(
+        JSON.parse(localStorage.getItem("student"))
+    );
+    useEffect(() => {
+
+        const updateStudent = () => {
+            setStudent(
+                JSON.parse(localStorage.getItem("student"))
+            );
+        };
+
+        window.addEventListener(
+            "studentChanged",
+            updateStudent
+        );
+
+        return () => {
+            window.removeEventListener(
+                "studentChanged",
+                updateStudent
+            );
+        };
+
+    }, []);
     useEffect(() => {
 
         const student = JSON.parse(localStorage.getItem("student"));
@@ -70,54 +95,107 @@ const Homepage = () => {
         <div className="Hero">
 
             <div className="Herosection">
-                <div className="bhero">
-                    <div className="bheroheader">
-                        <TrendingUpIcon /> Personel Performance
-                    </div>
-                    <div className="qt">
-                        <div className="qtb">
-                            <ListAltIcon className="qticon" />
+                {student ? (
+                    <section className="bhero">
+                        <div className="bheroheader">
+                            <TrendingUpIcon /> Personel Performance
                         </div>
-                        <div className="qtc">
-                            <div className="qtch">Quizzes Taken</div>
-                            <div className="qtcn">{performance.quizzes_taken}</div>
-                            <div className="qtcm">Keep it up!</div>
+                        <div className="qt">
+                            <div className="qtb">
+                                <ListAltIcon className="qticon" />
+                            </div>
+                            <div className="qtc">
+                                <div className="qtch">Quizzes Taken</div>
+                                <div className="qtcn">{performance.quizzes_taken}</div>
+                                <div className="qtcm">Keep it up!</div>
+                            </div>
                         </div>
-                    </div>
-                    <div className="as">
-                        <div className="asb">
-                            <CrisisAlertIcon className="asicon" />
-                        </div>
-                        <div className="qtc">
-                            <div className="qtch">Quiz Passed</div>
-                            <div className="qtcn">{performance.quizzes_passed}</div>
-                            <div className="asm">Good job!</div>
-                        </div>
+                        <div className="as">
+                            <div className="asb">
+                                <CrisisAlertIcon className="asicon" />
+                            </div>
+                            <div className="qtc">
+                                <div className="qtch">Quiz Passed</div>
+                                <div className="qtcn">{performance.quizzes_passed}</div>
+                                <div className="asm">Good job!</div>
+                            </div>
 
-                    </div>
-                    <div className="ms">
-                        <div className="msb">
-                            <MilitaryTechIcon className="msicon" />
                         </div>
-                        <div className="qtc">
-                            <div className="qtch">Average Score</div>
-                            <div className="qtcn">{performance.average_score}%</div>
-                            <div className="msm">practise more!</div>
-                        </div>
+                        <div className="ms">
+                            <div className="msb">
+                                <MilitaryTechIcon className="msicon" />
+                            </div>
+                            <div className="qtc">
+                                <div className="qtch">Average Score</div>
+                                <div className="qtcn">{performance.average_score}%</div>
+                                <div className="msm">practise more!</div>
+                            </div>
 
-                    </div>
-                    <div className="rank">
-                        <div className="rankb">
-                            <SmsFailedIcon className="rankicon" />
                         </div>
-                        <div className="qtc">
-                            <div className="qtch">Quiz Failed</div>
-                            <div className="qtcn">{performance.quizzes_failed}</div>
-                            <div className="rankm">need to learn!</div>
-                        </div>
+                        <div className="rank">
+                            <div className="rankb">
+                                <SmsFailedIcon className="rankicon" />
+                            </div>
+                            <div className="qtc">
+                                <div className="qtch">Quiz Failed</div>
+                                <div className="qtcn">{performance.quizzes_failed}</div>
+                                <div className="rankm">need to learn!</div>
+                            </div>
 
-                    </div>
-                </div>
+                        </div>
+                    </section>
+                ) : (
+                    <section className="bhero">
+                        <Typography
+                            variant="h5"
+                            sx={{
+                                fontWeight: "bold",
+                                mb: 2,
+                                marginLeft: "15px",
+                                marginTop: "10px",
+
+                            }}
+                        >
+                            Personal Performance
+                        </Typography>
+
+                        <Typography
+                            sx={{
+                                color: "text.secondary",
+                                marginLeft: "20px",
+                                marginTop: "-40px"
+                            }}>
+                            Please login to view your personal performance.
+                        </Typography>
+                        <Button variant="contained" className="lo"
+                            onClick={() => navigate("/login")}
+                            sx={{
+                                height: "40px",
+                                background: "1e293b",
+                                borderRadius: "50px",
+                                width: "300px",
+                                marginLeft: "30px",
+                                marginTop: "-40px"
+                            }
+
+                            }>log-in</Button>
+                        <Button variant="contained" className="si"
+                            onClick={() => navigate("/registration")}
+                            sx={{
+                                height: "40px",
+                                background: "black",
+                                borderRadius: "50px",
+                                width: "300px",
+                                marginLeft: "30px",
+                                marginTop: "-30px"
+                            }
+
+                            }
+                        >sign-up</Button>
+
+                    </section>
+                )}
+
                 <img src={heroImage} alt="QuizMaster Hero" className="Heroimage" /></div>
             <div className="Herosection2">
                 <div className="subjects">

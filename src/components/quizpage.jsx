@@ -35,7 +35,7 @@ function Quizpage() {
     const [openComingSoonDialog, setOpenComingSoonDialog] = React.useState(false);
     return (
         <div className="quizpage">
-            <div className="Heading"></div>
+            <div className="Headin"></div>
             <div className="popularQuiz2">
                 <div className="subtitle2">
                     <div className="pop2"> <ImportContactsIcon />Webdev Quizzes</div>

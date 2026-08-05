@@ -15,6 +15,11 @@
 .footer-heading {
   margin-bottom: 15px !important;
   font-weight: 600 !important;
+  margin-left: 200px;
+}
+
+.quick {
+  margin-left: 300px;
 }
 
 .footer-text {

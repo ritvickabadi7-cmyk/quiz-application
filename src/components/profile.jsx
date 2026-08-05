@@ -35,6 +35,7 @@ function Profile() {
     });
     const [showLogoutModal, setShowLogoutModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
+    const [errors, setErrors] = useState({});
 
     const [editForm, setEditForm] = useState({
         fname: "",
@@ -271,16 +272,50 @@ function Profile() {
         }));
     };
     const handleSaveProfile = async () => {
-        if (editForm.mobile.length !== 10) {
+        // Prevent multiple clicks
+        if (isSaving) return;
 
-            setEditErrors((prev) => ({
-                ...prev,
-                mobile: "Mobile number must contain exactly 10 digits."
-            }));
+        const newErrors = {};
 
-            setIsSaving(false);
+        // First Name
+        if (!editForm.fname.trim()) {
+            newErrors.fname = "First name is required.";
+        } else if (!/^[A-Za-z ]+$/.test(editForm.fname)) {
+            newErrors.fname = "Only alphabets are allowed.";
+        }
+
+        // Last Name
+        if (!editForm.lname.trim()) {
+            newErrors.lname = "Last name is required.";
+        } else if (!/^[A-Za-z ]+$/.test(editForm.lname)) {
+            newErrors.lname = "Only alphabets are allowed.";
+        }
+
+        // Email
+        if (!editForm.email.trim()) {
+            newErrors.email = "Email is required.";
+        }
+
+        // Mobile
+        if (!editForm.mobile.trim()) {
+            newErrors.mobile = "Mobile number is required.";
+        } else if (!/^\d{10}$/.test(editForm.mobile)) {
+            newErrors.mobile = "Mobile number must contain exactly 10 digits.";
+        }
+
+        // Institute
+        if (!editForm.institute.trim()) {
+            newErrors.institute = "Institute is required.";
+        }
+
+        // Stop if validation fails
+        if (Object.keys(newErrors).length > 0) {
+            setEditErrors(newErrors);
             return;
         }
+
+        // Clear previous errors
+        setEditErrors({});
         setIsSaving(true);
 
         try {
@@ -288,89 +323,49 @@ function Profile() {
                 `http://localhost:5000/api/students/${student.id}`,
                 {
                     method: "PUT",
-
                     headers: {
                         "Content-Type": "application/json",
                     },
-
                     body: JSON.stringify({
-                        fname: editForm.fname,
-                        lname: editForm.lname,
-                        email: editForm.email,
-                        mobile: editForm.mobile,
-                        institute: editForm.institute,
+                        fname: editForm.fname.trim(),
+                        lname: editForm.lname.trim(),
+                        email: editForm.email.trim(),
+                        mobile: editForm.mobile.trim(),
+                        institute: editForm.institute.trim(),
                     }),
                 }
             );
 
-            // Get response as text first
-            const responseText = await response.text();
+            const data = await response.json();
 
-            console.log(
-                "Backend Status:",
-                response.status
-            );
-
-            console.log(
-                "Backend Response:",
-                responseText
-            );
-
-            // Try to convert response to JSON
-            let data;
-
-            try {
-                data = JSON.parse(responseText);
-            } catch (jsonError) {
-                throw new Error(
-                    "Backend did not return JSON. Check your API route."
-                );
-            }
-
-            // Check backend error
             if (!response.ok) {
-                throw new Error(
-                    data.message ||
-                    "Failed to update profile"
-                );
+                throw new Error(data.message || "Failed to update profile.");
             }
 
-            // Save updated student
+            // Update localStorage
             localStorage.setItem(
                 "student",
                 JSON.stringify(data.student)
             );
-            window.dispatchEvent(
-                new Event("studentChanged")
-            );
 
-            // Update local state
+            // Update state
             setStudent(data.student);
+
+            // Notify Navbar/Home
+            window.dispatchEvent(new Event("studentChanged"));
 
             // Close modal
             setShowEditModal(false);
 
-            alert(
-                "Profile updated successfully!"
-            );
+            alert("Profile updated successfully!");
 
         } catch (error) {
-
-            console.error(
-                "Profile update error:",
-                error
-            );
-
-            alert(error.message);
-
+            console.error("Profile Update Error:", error);
+            alert(error.message || "Something went wrong.");
         } finally {
-
-            // This is important
-            // It changes Saving... back to Save Changes
             setIsSaving(false);
         }
-    };
-    // First letter for avatar
+    }
     const firstLetter = student.fname
         ? student.fname.charAt(0).toUpperCase()
         : "U";
@@ -885,6 +880,8 @@ function Profile() {
                                         className={
                                             editErrors.lname ? "error" : ""
                                         }
+                                        error={!!errors.lname}
+                                        helperText={errors.lname}
                                     />
 
                                     {editErrors.lname && (
@@ -985,11 +982,16 @@ function Profile() {
                                 <button
                                     className="edit-save-button"
                                     onClick={handleSaveProfile}
-                                    disabled={isSaving}
+                                    disabled={
+                                        isSaving ||
+                                        !editForm.fname.trim() ||
+                                        !editForm.lname.trim() ||
+                                        !editForm.email.trim() ||
+                                        !editForm.mobile.trim() ||
+                                        !editForm.institute.trim()
+                                    }
                                 >
-                                    {isSaving
-                                        ? "Saving..."
-                                        : "Save Changes"}
+                                    {isSaving ? "Saving..." : "Save Changes"}
                                 </button>
 
                             </div>
@@ -1066,7 +1068,10 @@ function Profile() {
 
         </div>
     );
-}
+};
+// First letter for avatar
+
+
 
 export default Profile;
 

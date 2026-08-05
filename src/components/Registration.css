@@ -174,7 +174,7 @@
 
 .input-error {
     border: 1px solid #ee7a7a !important;
-    box-shadow: 0 0 10px rgba(255, 157, 157, 0.7);
+
     outline: none;
     transition: 0.3s ease;
 

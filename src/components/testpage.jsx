@@ -149,7 +149,7 @@ function Quiz() {
     );
 
     // 1 minute timer
-    const [timeLeft, setTimeLeft] = useState(1 * 60);
+    const [timeLeft, setTimeLeft] = useState(2 * 60);
 
     // Exit modal
     const [showExitModal, setShowExitModal] = useState(false);

@@ -134,7 +134,7 @@ const InstructionPage = () => {
               <div>
                 <h3>Time Limit</h3>
                 <p>
-                  You have <strong>20 minutes</strong> to complete the quiz.
+                  You have <strong>2 minutes</strong> to complete the quiz.
                   <br />
                   The timer will start automatically.
                 </p>
@@ -186,7 +186,7 @@ const InstructionPage = () => {
               <div>
                 <h3>Rules</h3>
                 <p>
-                  You cannot pause or exit the quiz while attempting.
+                  You cannot pause but you can exit the quiz while attempting.
                   <br />
                   Make sure to review your answers before submitting.
                 </p>
@@ -233,7 +233,7 @@ const InstructionPage = () => {
 
               <li>
                 <CheckCircle />
-                Attempt all questions.
+                Attempt only confirm questions.
               </li>
 
               <li>
@@ -278,7 +278,7 @@ const InstructionPage = () => {
 
             <div>
               <span>Time Limit</span>
-              <strong>20:00 Minutes</strong>
+              <strong>2:00 Minutes</strong>
             </div>
           </div>
 

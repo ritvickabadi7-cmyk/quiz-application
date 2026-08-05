@@ -37,14 +37,17 @@ const Footer = () => {
 
           {/* Quick Links */}
           <Grid item xs={6} md={2}>
-            <Typography variant="h6" className="footer-heading">
-              Quick Links
-            </Typography>
+            <div className="quick">
+              <Typography variant="h6" className="footer-heading">
+                Quick Links
+              </Typography>
 
-            <Link href="/" className="footer-link">Home</Link>
-            <Link href="/quiz" className="footer-link">Quiz</Link>
+              <Link href="/" className="footer-link">Home</Link>
+              <Link href="/quiz" className="footer-link">Quiz</Link>
 
-            <Link href="/results-history" className="footer-link">results</Link>
+              <Link href="/results-history" className="footer-link">results</Link>
+            </div>
+
           </Grid>
 
           {/* Support */}

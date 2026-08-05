@@ -93,11 +93,37 @@ function Registration() {
         }
 
         // EMAIL VALIDATION
+        // EMAIL VALIDATION
         if (name === "email") {
-            if (value.length > 0 && !value.includes("@")) {
-                setEmailError("Invalid email. Please include @ symbol.");
+            const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+
+            if (value.length > 0 && !emailRegex.test(value)) {
+                setEmailError(
+                    "Email must contain @ and end with .com"
+                );
             } else {
                 setEmailError("");
+            }
+        }
+        if (name === "password") {
+
+            const passwordRegex =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#]).{8,}$/;
+
+            if (value.length > 0 && !passwordRegex.test(value)) {
+
+                setErrors((prev) => ({
+                    ...prev,
+                    password:
+                        "Password must contain uppercase, lowercase, number and special character."
+                }));
+
+            } else {
+
+                setErrors((prev) => ({
+                    ...prev,
+                    password: ""
+                }));
             }
         }
 
@@ -131,6 +157,8 @@ function Registration() {
 
         e.preventDefault();
         const newErrors = {};
+        const passwordRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#]).{8,}$/;
 
         if (!formData.fname.trim())
             newErrors.fname = "First name is required.";
@@ -141,8 +169,13 @@ function Registration() {
         if (!formData.email.trim())
             newErrors.email = "Email is required.";
 
-        if (!formData.password.trim())
+        if (!formData.password.trim()) {
             newErrors.password = "Password is required.";
+        }
+        else if (!passwordRegex.test(formData.password)) {
+            newErrors.password =
+                "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character.";
+        }
 
         if (!formData.mobile.trim())
             newErrors.mobile = "Mobile number is required.";
@@ -165,12 +198,16 @@ function Registration() {
         }
 
         // Check email
-        if (!formData.email.includes("@")) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+
+        if (!emailRegex.test(formData.email)) {
             setEmailError(
-                "Invalid email. Please include @ symbol."
+                "Email must contain @ and end with .com"
             );
             return;
         }
+
+
 
         try {
 
@@ -197,6 +234,9 @@ function Registration() {
                 localStorage.setItem(
                     "student",
                     JSON.stringify(data.student)
+                );
+                window.dispatchEvent(
+                    new Event("studentChanged")
                 );
 
                 console.log("Student saved:", data.student);
@@ -344,6 +384,16 @@ function Registration() {
                                 placeholder={errors.password ? errors.password : "Enter your password"}
 
                             />
+                            {errors.password && (
+                                <p
+                                    style={{
+                                        color: "red",
+                                        fontSize: "14px"
+                                    }}
+                                >
+                                    {errors.password}
+                                </p>
+                            )}
                             {/* {errors.password && (
                                 <p className="field-error">{errors.password}</p>
                             )} */}
@@ -357,14 +407,18 @@ function Registration() {
                             </label>
 
                             <input
+                                className={errors.mobile ? "input-error" : ""}
                                 type="text"
                                 name="mobile"
                                 value={formData.mobile}
                                 maxLength={10}
                                 onChange={handleChange}
                                 onKeyDown={handleMobileKeyDown}
-                                placeholder={errors.password ? errors.password : "Enter your mobile Number"}
-
+                                placeholder={
+                                    errors.mobile
+                                        ? errors.mobile
+                                        : "Enter your mobile number"
+                                }
                             />
 
 
